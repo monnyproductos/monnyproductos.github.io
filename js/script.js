@@ -169,7 +169,7 @@ function actualizarCosecha() {
     year: "numeric"
   }).format(fecha);
 
-  const disponible = hoy >= fecha;
+  const disponible = false;// cambiar estado disponible de verde a rojo  verde:const disponible = hoy >= fecha;      NO DISPONIBLE: const disponible = false;
   estadoTexto.textContent = disponible ? "Disponible" : "No disponible";
   tarjeta.classList.toggle("available", disponible);
 }
