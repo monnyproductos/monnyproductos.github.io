@@ -816,3 +816,27 @@ h1, h2, h3, h4 {
 .order-confirmation h3 { margin: 0 0 12px; }
 .order-confirmation p { margin: 8px 0; overflow-wrap: anywhere; }
 .whatsapp-fallback { display: block; margin-top: 16px; text-align: center; text-decoration: none; }
+
+/* =========================
+   ESTADOS DE DISPONIBILIDAD
+========================= */
+
+/* NO DISPONIBLE: ROJO */
+.availability-card:not(.available) {
+  color: #9B2525;
+  background: #FBE5E5;
+}
+
+.availability-card:not(.available) .status-dot {
+  background: #D62828;
+}
+
+/* DISPONIBLE: VERDE */
+.availability-card.available {
+  color: #203F2A;
+  background: #E5EEE5;
+}
+
+.availability-card.available .status-dot {
+  background: #52785A;
+}
