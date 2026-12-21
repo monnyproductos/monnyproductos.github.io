@@ -1,0 +1,12 @@
+MONNY PRODUCTOS - PANEL ADMINISTRATIVO
+
+1) Conserva tus credenciales en js/supabase-config.js. Si este paquete reemplaza tu carpeta local, vuelve a copiar allí tu Project URL y Publishable key. No compartas claves secret/service_role.
+2) Ejecuta supabase-admin-setup.sql en Supabase > SQL Editor.
+3) En Supabase > Authentication > Users, crea un usuario con correo y contraseña. No habilites registro público desde la página.
+4) En SQL Editor, asigna el rol admin a ESE correo usando la consulta comentada al final de supabase-admin-setup.sql, reemplazando TU_CORREO_ADMIN.
+5) Cierra sesión y vuelve a iniciar sesión para obtener el rol actualizado.
+6) Ejecuta el sitio mediante Live Server y abre /admin.html.
+
+El panel permite crear, editar, publicar/ocultar y eliminar productos, además de subir imágenes al bucket product-images. El panel verifica app_metadata.role=admin y las políticas RLS/storage vuelven a validar permisos en el servidor.
+
+No publiques nunca la clave secret/service_role. No agregues un formulario de registro público.

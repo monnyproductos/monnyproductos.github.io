@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Administración | Monny Productos</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html">Monny Productos</a>
+      <span>Administración</span>
+      <button id="logout-button" class="button secondary" type="button" hidden>Cerrar sesión</button>
+    </header>
+
+    <section id="login-view" class="login-card">
+      <p class="eyebrow">Acceso restringido</p>
+      <h1>Panel de administración</h1>
+      <p class="muted">Inicia sesión con la cuenta autorizada para administrar la tienda.</p>
+      <form id="login-form">
+        <label for="email">Correo electrónico</label>
+        <input id="email" type="email" autocomplete="username" required>
+        <label for="password">Contraseña</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <button class="button primary" type="submit">Iniciar sesión</button>
+      </form>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+
+    <section id="admin-view" hidden>
+      <div class="welcome-row">
+        <div><p class="eyebrow">Gestión de catálogo</p><h1>Productos</h1><p class="muted">Agrega, modifica, oculta o elimina productos de la tienda.</p></div>
+        <button id="new-product-button" class="button primary" type="button">+ Nuevo producto</button>
+      </div>
+      <section class="panel" aria-labelledby="harvest-admin-title">
+        <h2 id="harvest-admin-title">Disponibilidad de cosecha</h2>
+        <label class="check-row" for="harvest-availability-toggle">
+          <input id="harvest-availability-toggle" type="checkbox" role="switch">
+          <span id="harvest-availability-label">No disponible</span>
+        </label>
+        <p class="muted">Marca o desmarca el check para cambiar entre Disponible y No disponible. El color también cambiará según el estado.</p>
+        <p id="harvest-admin-message" class="message" role="status"></p>
+      </section>
+      <p id="admin-message" class="message" role="status"></p>
+      <div class="admin-grid">
+        <section class="panel">
+          <h2 id="form-title">Agregar producto</h2>
+          <form id="product-form">
+            <input id="product-id" type="hidden">
+            <label for="product-name">Nombre *</label>
+            <input id="product-name" maxlength="120" required>
+            <label for="product-description">Descripción</label>
+            <textarea id="product-description" rows="3" maxlength="1000"></textarea>
+            <div class="two-columns">
+              <div><label for="product-price">Precio (CLP) *</label><input id="product-price" type="number" min="0" step="1" required></div>
+              <div><label for="product-stock">Stock *</label><input id="product-stock" type="number" min="0" step="1" required></div>
+            </div>
+            <label for="product-category">Categoría</label>
+            <input id="product-category" maxlength="80" value="Frutillas">
+            <label for="product-image-url">URL o ruta de imagen</label>
+            <input id="product-image-url" type="text" placeholder="./img/FrutillaGrande.webp">
+            <label for="product-image-file">O subir una fotografía</label>
+            <input id="product-image-file" type="file" accept="image/png,image/jpeg,image/webp">
+            <label class="check-row"><input id="product-active" type="checkbox" checked> Producto visible en la tienda</label>
+            <div class="form-actions">
+              <button class="button primary" type="submit" id="save-product-button">Guardar producto</button>
+              <button class="button secondary" type="button" id="cancel-edit-button">Limpiar</button>
+            </div>
+          </form>
+        </section>
+        <section class="panel list-panel">
+          <div class="list-heading"><h2>Catálogo</h2><button id="refresh-button" class="button secondary" type="button">Actualizar</button></div>
+          <div id="products-list" class="products-list"><p class="muted">Cargando productos...</p></div>
+        </section>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

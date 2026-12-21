@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Productos frescos y naturales directamente del campo.">
+  <title>Monny Productos | Frescura natural</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Monny Productos, inicio">Monny Productos</a>
+    <button class="cart-toggle" id="cart-toggle" type="button" aria-controls="cart-panel" aria-expanded="false">
+      Carrito <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </header>
+  <!-- CARRITO FLOTANTE -->
+<button
+  class="floating-cart"
+  id="floating-cart"
+  type="button"
+  aria-controls="cart-panel"
+  aria-expanded="false"
+  hidden
+>
+  <span class="floating-cart-icon">🛒</span>
+  <span class="floating-cart-label">Ver carrito</span>
+  <span class="floating-cart-count" id="floating-cart-count">0</span>
+  <strong class="floating-cart-total" id="floating-cart-total">$0</strong>
+</button>
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <p class="eyebrow">Frescura directamente del campo</p>
+        <h1 class="brand">Monny Productos</h1>
+        <p class="hero-slogan">Disfruta de la frescura natural del campo.</p>
+        <a class="primary-button" href="#productos">Ver productos</a>
+      </div>
+    </section>
+
+    <section class="harvest-section section-wrap" aria-labelledby="harvest-title">
+      <div>
+        <p class="eyebrow">Calendario de temporada</p>
+        <h2 id="harvest-title">Próxima cosecha</h2>
+        <p class="harvest-date" id="harvest-date">Fecha por confirmar</p>
+        <p class="muted">La disponibilidad se actualizará automáticamente según la fecha de cosecha configurada.</p>
+      </div>
+      <div class="availability-card">
+        <!--<span class="status-dot" id="status-dot"></span>-->   <span class="status-dot" id="status-dot"></span>
+        <span class="status-label" id="availability-status" aria-live="polite"></span>
+      </div>
+    </section>
+
+    <section class="products-section section-wrap" id="productos" aria-labelledby="products-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Nuestros productos</p>
+          <h2 id="products-title">Elige tus productos</h2>
+        </div>
+        <p class="muted">Selecciona la cantidad que deseas agregar al carrito.</p>
+      </div>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+  </main>
+
+  <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+  <aside class="cart-panel" id="cart-panel" aria-labelledby="cart-title" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <p class="eyebrow">Tu selección</p>
+        <h2 id="cart-title">Carrito de compra</h2>
+      </div>
+      <button class="icon-button" id="cart-close" type="button" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-cart">Tu carrito está vacío.</p>
+    </div>
+    <div class="cart-footer">
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <label for="buyer-name">Nombre completo</label>
+        <input id="buyer-name" name="nombre" type="text" autocomplete="name" minlength="2" maxlength="120" required placeholder="Tu nombre">
+        <label for="buyer-phone">Teléfono</label>
+        <input id="buyer-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" maxlength="16" required pattern="\+?[0-9]{8,15}" placeholder="+56912345678" aria-describedby="phone-help">
+        <small id="phone-help">Incluye código de país si corresponde. Solo números y signo + inicial.</small>
+        <p id="checkout-message" class="checkout-message" role="status" aria-live="polite"></p>
+        <div class="cart-total-row"><span>Total</span><strong id="cart-total">$0</strong></div>
+        <button class="primary-button checkout-button" id="checkout-button" type="submit" disabled>Continuar pedido</button>
+      </form>
+      <section id="order-confirmation" class="order-confirmation" hidden aria-live="polite">
+        <h3>¡Pedido registrado!</h3>
+        <p>Tu número de pedido es <strong id="confirmation-id"></strong>.</p>
+        <p>Nombre: <strong id="confirmation-name"></strong></p>
+        <p>Teléfono: <strong id="confirmation-phone"></strong></p>
+        <p>Total: <strong id="confirmation-total"></strong></p>
+        <a id="whatsapp-fallback" class="primary-button whatsapp-fallback" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a>
+      </section>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <p>© <span id="current-year"></span> Monny Productos. Frescura natural del campo.</p>
+  </footer>
+</body>
+</html>
